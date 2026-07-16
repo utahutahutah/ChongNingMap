@@ -1,0 +1,7 @@
+# 非交付物：旧抽取样品，不纳入站点仓库
+samples_v4/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.log

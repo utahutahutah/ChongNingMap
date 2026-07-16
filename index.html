@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<title>崇宁通宝折十版别对照图谱</title>
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #2c3e50;
+  background: #f5f2eb;
+  -webkit-text-size-adjust: 100%;
+}
+body { min-height: 100vh; }
+
+/* ===== Hero Header ===== */
+.hero {
+  background: linear-gradient(135deg, #6d4c2a 0%, #8B5A2B 40%, #a06b35 100%);
+  color: #fff;
+  padding: 10px 14px 9px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.hero h1 {
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.hero .sub {
+  font-size: .60rem;
+  opacity: .75;
+  margin-top: 1px;
+}
+
+/* ===== 查找区（仅搜索框）===== */
+.search-area {
+  padding: 7px 10px;
+  background: #fff;
+  border-bottom: 1px solid #e5ddd0;
+  position: sticky;
+  top: 50px;
+  z-index: 99;
+}
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #faf8f2;
+  border: 1.5px solid #d4cdbb;
+  border-radius: 20px;
+  padding: 6px 11px;
+}
+.search-row:focus-within {
+  border-color: #8B5A2B;
+  box-shadow: 0 0 0 3px rgba(139,90,43,.1);
+}
+.s-icon { font-size: .85rem; flex-shrink: 0; }
+.s-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: .84rem;
+  color: #333;
+  min-width: 0;
+}
+.s-input::placeholder { color: #bbb; }
+.s-clear { display: none; cursor: pointer; font-size: .78rem; color: #999; background: none; border: none; padding: 2px 4px; }
+.s-clear.show { display: block; }
+
+/* ===== 分类功能区 ===== */
+.cat-bar {
+  padding: 6px 10px 7px;
+  background: #fffcf5;
+  border-bottom: 1px solid #e5ddd0;
+  position: sticky;
+  top: 94px;
+  z-index: 98;
+}
+.cat-chips {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+.cat-chips::-webkit-scrollbar { display: none; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: .74rem;
+  font-weight: 600;
+  border: 1.5px solid #d4cdbb;
+  background: #fdfcf8;
+  color: #5a4a32;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+  transition: all .15s;
+}
+.chip.on {
+  background: #8B5A2B;
+  color: #fff;
+  border-color: #8B5A2B;
+}
+.chip .cnt { font-size: .62rem; font-weight: 500; background: rgba(255,255,255,.22); padding: 0 5px; border-radius: 8px; }
+.stats-txt { font-size: .63rem; color: #bbb; padding: 3px 0 0; }
+
+/* ===== Loading ===== */
+#loading {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 60px 20px; color: #bbb;
+}
+#loading .spin { font-size: 2rem; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== 核心布局：每枚币 = 左右分栏（全尺寸生效）=====
+   左侧(entry-left): 所有文字（编号/名称/段谱/周谱/点评/价格）
+   右侧(entry-right): 纯图片（彩照→拓正→彩背）+ 35mm标尺
+*/
+.coin-list { padding: 0 0 40px; }
+
+.coin-entry {
+  display: flex;
+  flex-direction: row;
+  background: #fffcf5;
+  border-bottom: 1px solid #e8e0d4;
+  overflow: hidden;
+  gap: 0;
+}
+
+/* ===== 左侧：注释区（所有文字）===== */
+.entry-left {
+  width: 38%;
+  min-width: 125px;
+  max-width: 200px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px dashed #e5ddd0;
+  background: #fffef9;
+  padding: 10px 9px 10px;
+  gap: 4px;
+}
+.entry-head {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.e-id {
+  font-size: .66rem;
+  font-weight: 700;
+  color: #fff;
+  background: #8B5A2B;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  flex-shrink: 0;
+}
+.e-name {
+  font-size: .86rem;
+  font-weight: 700;
+  color: #1a1208;
+  letter-spacing: .02em;
+  line-height: 1.2;
+}
+.e-chip-badge {
+  font-size: .56rem;
+  background: #fef3c7;
+  color: #92400e;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.entry-meta {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding-top: 1px;
+}
+.meta-tag {
+  font-size: .62rem;
+  color: #6b5c4a;
+  background: #f7f4ec;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid #ede7dc;
+}
+.meta-tag b { color: #8B5A2B; font-weight: 600; }
+
+.note-desc {
+  font-size: .70rem;
+  color: #4a3f30;
+  line-height: 1.55;
+  background: #fffbeb;
+  border-left: 2.5px solid #d4a84b;
+  padding: 5px 7px;
+  border-radius: 0 4px 4px 0;
+  margin-top: 2px;
+  flex: 1;
+}
+.note-price {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.price-val {
+  font-size: .82rem;
+  font-weight: 700;
+  color: #b91c1c;
+}
+.page-mark {
+  font-size: .58rem;
+  color: #bbb;
+  margin-left: auto;
+}
+
+/* ===== 右侧：纯图片区 ===== */
+.entry-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+  background: linear-gradient(to bottom, #fcfaf6, #f7f4ec);
+  min-height: 0;
+}
+
+.img-area {
+  width: 35mm;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+}
+
+/* 币图 — 35mm 方形 */
+.coin-img {
+  width: 35mm;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(80,60,30,.08);
+}
+.coin-img.photo {
+  border-radius: 50%;
+  border: 1px solid #e8dfd0;
+  background: radial-gradient(circle, #fff 55%, #f7f4ec 100%);
+}
+.coin-img.rubbing {
+  border-radius: 4px;
+  border: 1px solid #e5ddd0;
+  background: #fff;
+}
+
+.img-tag {
+  font-size: .54rem;
+  color: #a09278;
+  text-align: center;
+  margin-top: -2px;
+  margin-bottom: -1px;
+  letter-spacing: .03em;
+}
+
+.ruler {
+  width: 35mm;
+  max-width: 100%;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #8B5A2B 0, #8B5A2B 1px,
+    transparent 1px, transparent 3.5px
+  );
+  border-radius: 1.5px;
+  opacity: .45;
+  margin-top: 1px;
+}
+.ruler-txt {
+  font-size: .52rem;
+  color: #b0a88a;
+  text-align: center;
+  margin-top: 0;
+  letter-spacing: .04em;
+}
+.size-hint {
+  font-size: .54rem;
+  color: #059669;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 0;
+}
+
+/* Empty */
+.empty-state { text-align: center; padding: 40px 16px; color: #bbb; }
+.empty-state .ic { font-size: 2rem; margin-bottom: 8px; }
+
+/* Footer */
+.footer-note {
+  text-align: center;
+  padding: 14px 12px 24px;
+  font-size: .60rem;
+  color: #b0a88a;
+  line-height: 1.5;
+  border-top: 1px solid #e8e0d4;
+}
+
+/* ===== 宽屏微调 ===== */
+@media (min-width: 480px) {
+  .entry-left { padding: 12px 11px 12px; }
+  .entry-right { padding: 10px 14px; }
+  .coin-list { padding: 0 8px 40px; }
+}
+@media (min-width: 768px) {
+  .coin-entry {
+    border: 1px solid #e8e0d4;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .entry-left { min-width: 180px; max-width: 220px; padding: 14px 14px 14px; }
+  .entry-right { padding: 16px 20px; }
+  .coin-list { padding: 0 20px 50px; max-width: 800px; margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>崇宁通宝折十版别图谱</h1>
+  <div class="sub">2025 全彩高清 &middot; 共收录 376 种 &middot; 手机端检索版</div>
+</div>
+
+<div class="search-area" id="searchArea">
+  <div class="search-row">
+    <span class="s-icon">&#x1F50D;</span>
+    <input class="s-input" id="q" type="text" placeholder="搜索编号 / 版别名 / 关键词...">
+    <button class="s-clear" id="qClear" onclick="doClear()">&#x2715;</button>
+  </div>
+</div>
+
+<div class="cat-bar" id="catBar">
+  <div class="cat-chips" id="catChips"></div>
+  <div class="stats-txt" id="statsTxt"></div>
+</div>
+
+<div id="loading"><div class="spin">&#x23F3;</div><p>加载数据中…</p></div>
+
+<div class="coin-list" id="coinList"></div>
+
+<div class="footer-note" id="footerNote"></div>
+
+<script src="data.js"></script>
+<script>
+let activeCat = '';
+let qText = '';
+
+function initApp() { renderCats(); renderList(); document.getElementById('q').addEventListener('input', onQInput); }
+
+function ensureChapters() {
+  if (!window.CHAPTERS && window.COINS_DATA)
+    window.CHAPTERS = [...new Set(window.COINS_DATA.map(c => c.chapter))];
+}
+
+function hasData() {
+  return (typeof COINS_DATA !== 'undefined' && COINS_DATA && COINS_DATA.length) ||
+         (window.COINS_DATA && window.COINS_DATA.length);
+}
+function bootstrap() {
+  const ld = document.getElementById('loading');
+  const done = () => { if (ld) ld.style.display = 'none'; };
+  if (location.protocol === 'file:' && hasData()) { ensureChapters(); initApp(); done(); return; }
+  fetch('data.json')
+    .then(r => { if (!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(d => {
+      var arr = Array.isArray(d) ? d : (d.coins || []);
+      window.COINS_DATA = arr;
+      window.CHAPTERS = (d && Array.isArray(d.chapters)) ? d.chapters : [...new Set(arr.map(c=>c.chapter))];
+      initApp(); done();
+      var fn = document.getElementById('footerNote'); if (fn) fn.style.display = 'block';
+    })
+    .catch(() => {
+      if (hasData()) { ensureChapters(); initApp(); done(); }
+      else if (ld) ld.innerHTML = '<div class="spin">&#x26A0;</div><p>数据加载失败<br><small style="color:#b0b5bd">请通过 HTTP 访问，或保留 data.js 后双击打开</small></p>';
+    });
+}
+document.addEventListener('DOMContentLoaded', bootstrap);
+
+function renderCats() {
+  var el = document.getElementById('catChips');
+  var h = '<div class="chip on" data-v="" onclick="pickCat(this)">全部<span class="cnt">'+COINS_DATA.length+'</span></div>';
+  var cnts={};
+  COINS_DATA.forEach(function(c){ cnts[c.chapter]=(cnts[c.chapter]||0)+1; });
+  CHAPTERS.forEach(function(ch){
+    var n=cnts[ch]||0;
+    h+='<div class="chip" data-v="'+escA(ch)+'" onclick="pickCat(this)">'+ch.replace(/第.+章\s*/,'')+'<span class="cnt">'+n+'</span></div>';
+  });
+  el.innerHTML=h;
+}
+function pickCat(el){
+  document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); });
+  el.classList.add('on'); activeCat=el.dataset.v||''; renderList();
+}
+function onQInput(e){
+  qText=e.target.value.trim().toLowerCase();
+  document.getElementById('qClear').classList.toggle('show',qText.length>0); renderList();
+}
+function doClear(){
+  document.getElementById('q').value=''; qText='';
+  document.getElementById('qClear').classList.remove('show'); renderList();
+}
+function filtered(){
+  return COINS_DATA.filter(function(c){
+    if(activeCat&&c.chapter!==activeCat)return false;
+    if(!qText)return true;
+    var s=[c.id,c.name,c.chapter,c.description||'',c.duanpu||'',c.zhoupu||'',c.price||''].join(' ').toLowerCase();
+    return s.indexOf(qText)!==-1;
+  });
+}
+function renderList(){
+  var coins=filtered(), total=COINS_DATA.length, n=coins.length;
+  var parts=[];
+  if(activeCat) parts.push(activeCat.replace(/第.+章\s*/,''));
+  if(qText) parts.push('\u201C'+qText+'\u201D');
+  document.getElementById('statsTxt').textContent=parts.length>0
+    ? '显示 '+n+'/'+total+' 枚 · '+parts.join(' · ')
+    : '共 '+total+' 枚';
+  var list=document.getElementById('coinList');
+  if(n===0){ list.innerHTML='<div class="empty-state"><div class="ic">&#x1F50D;</div><p>未找到匹配的古钱币<br><small>试试其他关键词或切换分类</small></p>'; return; }
+  list.innerHTML=coins.map(entryHTML).join('');
+  document.getElementById('footerNote').innerHTML=
+    '数据来源：《崇宁通宝折十版别对照图谱》(2025 全彩高清)<br>'+
+    '吴保升 / 宋捷 主编 · 陕西电子音像出版社';
+}
+
+/* ===== 单枚币条目：左右分栏布局 =====
+   entry-left  → 所有文字（编号/名称/段谱/周谱/点评/价格/页码）
+   entry-right → 纯图片（彩照→拓正→彩背+标尺）
+*/
+function entryHTML(c){
+  var cs=c.chapter.replace(/第.+章\s*/,'');
+
+  // 三张图
+  var imgs='';
+  var pSrc=c.img_photo||'', rfSrc=c.img_rubbing_front||'', pbSrc=c.img_photo_back||'';
+  if(pSrc) imgs+='<img class="coin-img photo" src="'+escA(pSrc)+'" alt="'+escA(c.name)+' 彩照" loading="lazy"><div class="img-tag">彩照</div>';
+  if(rfSrc) imgs+='<img class="coin-img rubbing" src="'+escA(rfSrc)+'" alt="拓片正面" loading="lazy"><div class="img-tag">拓片·正</div>';
+  if(pbSrc) imgs+='<img class="coin-img photo" src="'+escA(pbSrc)+'" alt="彩背" loading="lazy"><div class="img-tag">彩背</div>';
+  // 标尺
+  imgs+='<div class="ruler"></div><div class="ruler-txt">━━ 35mm ━─ ≈ 真币直径</div><div class="size-hint">≈ 与实物 1:1 对照</div>';
+
+  // 点评文字
+  var desc=c.description
+    ? '<div class="note-desc">'+esc(c.description)+'</div>'
+    : '<div class="note-desc" style="border-color:#ddd;color:#999;">暂无点评文字</div>';
+
+  return '<div class="coin-entry">'+
+    '<!-- 左侧：全部注释 -->'+
+    '<div class="entry-left">'+
+      '<div class="entry-head">'+
+        '<span class="e-id">'+esc(c.id)+'</span>'+
+        '<span class="e-name">'+esc(c.name)+'</span>'+
+        '<span class="e-chip-badge">'+esc(cs)+'</span>'+
+      '</div>'+
+      '<div class="entry-meta">'+
+        '<span class="meta-tag"><b>段谱</b>'+esc(c.duanpu||'\u2014')+'</span>'+
+        '<span class="meta-tag"><b>周谱</b>'+esc(c.zhoupu||'\u2014')+'</span>'+
+      '</div>'+
+      desc+
+      '<div class="note-price">'+
+        '<span class="price-val">\uD83D\uDCB0 '+esc(c.price||'未定价')+'</span>'+
+        '<span class="page-mark">\uD83D\uDCC4 第'+esc(c.page_book)+'页</span>'+
+      '</div>'+
+    '</div>'+
+    '<!-- 右侧：纯图片 -->'+
+    '<div class="entry-right">'+
+      '<div class="img-area">'+imgs+'</div>'+
+    '</div>'+
+  '</div>';
+}
+
+function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+function escA(s){ return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+</script>
+</body>
+</html>
