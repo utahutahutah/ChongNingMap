@@ -300,20 +300,6 @@ body { min-height: 100vh; }
   opacity: .45;
   margin-top: 1px;
 }
-.ruler-txt {
-  font-size: .52rem;
-  color: #b0a88a;
-  text-align: center;
-  margin-top: 0;
-  letter-spacing: .04em;
-}
-.size-hint {
-  font-size: .54rem;
-  color: #059669;
-  font-weight: 600;
-  text-align: center;
-  margin-top: 0;
-}
 
 /* Empty */
 .empty-state { text-align: center; padding: 40px 16px; color: #bbb; }
@@ -492,8 +478,8 @@ function entryHTML(c){
   if(pSrc) imgs+='<img class="coin-img photo" src="'+escA(pSrc)+'" alt="'+escA(c.name)+' 彩照" loading="lazy">';
   if(rfSrc) imgs+='<img class="coin-img rubbing" src="'+escA(rfSrc)+'" alt="拓片正面" loading="lazy">';
   if(pbSrc) imgs+='<img class="coin-img photo" src="'+escA(pbSrc)+'" alt="彩背" loading="lazy">';
-  // 标尺
-  imgs+='<div class="ruler"></div><div class="ruler-txt">━━ 35mm ━─ ≈ 真币直径</div><div class="size-hint">≈ 与实物 1:1 对照</div>';
+  // 标尺（仅保留视觉刻度线，去掉文字标注）
+  imgs+='<div class="ruler"></div>';
 
   // 点评文字
   var desc=c.description
