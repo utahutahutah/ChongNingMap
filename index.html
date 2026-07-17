@@ -76,14 +76,17 @@ body { min-height: 100vh; }
 .s-clear { display: none; cursor: pointer; font-size: .78rem; color: #999; background: none; border: none; padding: 2px 4px; }
 .s-clear.show { display: block; }
 
-/* ===== 分类功能区 ===== */
+/* ===== 分类功能区（底部固定）===== */
 .cat-bar {
-  padding: 6px 10px 7px;
+  padding: 10px 10px;
   background: #fffcf5;
-  border-bottom: 1px solid #e5ddd0;
-  position: sticky;
-  top: 94px;
-  z-index: 98;
+  border-top: 1px solid #e5ddd0;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  box-shadow: 0 -2px 8px rgba(0,0,0,.08);
 }
 .cat-chips {
   display: flex;
@@ -131,7 +134,7 @@ body { min-height: 100vh; }
    左侧(entry-left): 所有文字（编号/名称/段谱/周谱/点评/价格）
    右侧(entry-right): 纯图片（彩照→拓正→彩背）+ 35mm标尺
 */
-.coin-list { padding: 0 0 40px; }
+.coin-list { padding: 0 0 60px; }
 
 .coin-entry {
   display: flex;
@@ -162,7 +165,7 @@ body { min-height: 100vh; }
   flex-wrap: wrap;
 }
 .e-id {
-  font-size: .66rem;
+  font-size: .82rem;
   font-weight: 700;
   color: #fff;
   background: #8B5A2B;
@@ -172,14 +175,14 @@ body { min-height: 100vh; }
   flex-shrink: 0;
 }
 .e-name {
-  font-size: .86rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: #1a1208;
   letter-spacing: .02em;
   line-height: 1.2;
 }
 .e-chip-badge {
-  font-size: .56rem;
+  font-size: .70rem;
   background: #fef3c7;
   color: #92400e;
   padding: 1px 5px;
@@ -194,7 +197,7 @@ body { min-height: 100vh; }
   padding-top: 1px;
 }
 .meta-tag {
-  font-size: .62rem;
+  font-size: .78rem;
   color: #6b5c4a;
   background: #f7f4ec;
   padding: 1px 6px;
@@ -204,7 +207,7 @@ body { min-height: 100vh; }
 .meta-tag b { color: #8B5A2B; font-weight: 600; }
 
 .note-desc {
-  font-size: .70rem;
+  font-size: .88rem;
   color: #4a3f30;
   line-height: 1.55;
   background: #fffbeb;
@@ -222,12 +225,12 @@ body { min-height: 100vh; }
   margin-top: 2px;
 }
 .price-val {
-  font-size: .82rem;
+  font-size: 1.0rem;
   font-weight: 700;
   color: #b91c1c;
 }
 .page-mark {
-  font-size: .58rem;
+  font-size: .72rem;
   color: #bbb;
   margin-left: auto;
 }
@@ -245,8 +248,8 @@ body { min-height: 100vh; }
 }
 
 .img-area {
-  width: 50vw;
-  max-width: 210px;
+  width: 55vw;
+  max-width: 231px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -256,8 +259,8 @@ body { min-height: 100vh; }
 
 /* 币图 — 约35mm物理宽度（vw 在手机上≈物理毫米，比CSS mm更准） */
 .coin-img {
-  width: 50vw;
-  max-width: 210px;
+  width: 55vw;
+  max-width: 231px;
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: contain;
@@ -286,8 +289,8 @@ body { min-height: 100vh; }
 }
 
 .ruler {
-  width: 50vw;
-  max-width: 210px;
+  width: 55vw;
+  max-width: 231px;
   height: 3px;
   background: repeating-linear-gradient(
     90deg,
@@ -327,6 +330,22 @@ body { min-height: 100vh; }
   border-top: 1px solid #e8e0d4;
 }
 
+/* ===== 图片弹窗 Lightbox ===== */
+.lb-overlay {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,.78); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+}
+.lb-overlay.show { display: flex; }
+.lb-img { max-width: 92vw; max-height: 92vh; border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,.5); }
+.lb-close {
+  position: absolute; top: 12px; right: 16px; font-size: 1.8rem; color: #fff;
+  background: none; border: none; cursor: pointer; z-index: 10000;
+  opacity: .7; transition: opacity .15s;
+}
+.lb-close:hover { opacity: 1; }
+.coin-img { cursor: zoom-in; }
+
 /* ===== 宽屏微调 ===== */
 @media (min-width: 480px) {
   .entry-left { padding: 12px 11px 12px; }
@@ -360,16 +379,23 @@ body { min-height: 100vh; }
   </div>
 </div>
 
+<div id="loading"><div class="spin">&#x23F3;</div><p>加载数据中…</p></div>
+
+<div class="coin-list" id="coinList"></div>
+
+<!-- 分类栏（底部固定） -->
 <div class="cat-bar" id="catBar">
   <div class="cat-chips" id="catChips"></div>
   <div class="stats-txt" id="statsTxt"></div>
 </div>
 
-<div id="loading"><div class="spin">&#x23F3;</div><p>加载数据中…</p></div>
-
-<div class="coin-list" id="coinList"></div>
-
 <div class="footer-note" id="footerNote"></div>
+
+<!-- Lightbox 弹窗 -->
+<div class="lb-overlay" id="lbOverlay" onclick="closeLb()">
+  <button class="lb-close" onclick="closeLb()">&times;</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+</div>
 
 <script src="data.js"></script>
 <script>
@@ -502,6 +528,16 @@ function entryHTML(c){
 
 function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
 function escA(s){ return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* ===== Lightbox 图片弹窗 ===== */
+document.addEventListener('click', function(e){
+  if(e.target.classList.contains('coin-img')){
+    document.getElementById('lbImg').src=e.target.src;
+    document.getElementById('lbOverlay').classList.add('show');
+  }
+});
+function closeLb(){ document.getElementById('lbOverlay').classList.remove('show'); }
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLb(); });
 </script>
 </body>
 </html>
