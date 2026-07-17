@@ -241,7 +241,7 @@ body { min-height: 100vh; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px 6px;
+  padding: 6px 4px;
   background: linear-gradient(to bottom, #fcfaf6, #f7f4ec);
   min-height: 0;
 }
@@ -252,7 +252,7 @@ body { min-height: 100vh; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   padding: 0;
 }
 
@@ -489,9 +489,9 @@ function entryHTML(c){
   // 三张图
   var imgs='';
   var pSrc=c.img_photo||'', rfSrc=c.img_rubbing_front||'', pbSrc=c.img_photo_back||'';
-  if(pSrc) imgs+='<img class="coin-img photo" src="'+escA(pSrc)+'" alt="'+escA(c.name)+' 彩照" loading="lazy"><div class="img-tag">彩照</div>';
-  if(rfSrc) imgs+='<img class="coin-img rubbing" src="'+escA(rfSrc)+'" alt="拓片正面" loading="lazy"><div class="img-tag">拓片·正</div>';
-  if(pbSrc) imgs+='<img class="coin-img photo" src="'+escA(pbSrc)+'" alt="彩背" loading="lazy"><div class="img-tag">彩背</div>';
+  if(pSrc) imgs+='<img class="coin-img photo" src="'+escA(pSrc)+'" alt="'+escA(c.name)+' 彩照" loading="lazy">';
+  if(rfSrc) imgs+='<img class="coin-img rubbing" src="'+escA(rfSrc)+'" alt="拓片正面" loading="lazy">';
+  if(pbSrc) imgs+='<img class="coin-img photo" src="'+escA(pbSrc)+'" alt="彩背" loading="lazy">';
   // 标尺
   imgs+='<div class="ruler"></div><div class="ruler-txt">━━ 35mm ━─ ≈ 真币直径</div><div class="size-hint">≈ 与实物 1:1 对照</div>';
 
