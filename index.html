@@ -216,17 +216,6 @@ body { min-height: 100vh; }
   margin-top: 2px;
   flex: 1;
 }
-.desc-list {
-  margin: 0;
-  padding-left: 1.15em;
-  list-style: disc;
-}
-.desc-list li {
-  margin-bottom: 4px;
-  line-height: 1.5;
-  text-indent: 0;
-}
-.desc-list li:last-child { margin-bottom: 0; }
 .note-price {
   display: flex;
   align-items: center;
@@ -506,8 +495,10 @@ function entryHTML(c){
   // 标尺
   imgs+='<div class="ruler"></div><div class="ruler-txt">━━ 35mm ━─ ≈ 真币直径</div><div class="size-hint">≈ 与实物 1:1 对照</div>';
 
-  // 点评文字 → 以句号为界拆分为要点列表
-  var desc=renderDesc(c.description);
+  // 点评文字
+  var desc=c.description
+    ? '<div class="note-desc">'+esc(c.description)+'</div>'
+    : '<div class="note-desc" style="border-color:#ddd;color:#999;">暂无点评文字</div>';
 
   return '<div class="coin-entry">'+
     '<!-- 左侧：全部注释 -->'+
@@ -536,19 +527,6 @@ function entryHTML(c){
 
 function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
 function escA(s){ return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
-/* 点评文字：按句号拆分为 bullet 要点；单句则作为单个要点 */
-function renderDesc(d){
-  if(!d || !d.trim()){
-    return '<div class="note-desc" style="border-color:#ddd;color:#999;">暂无点评文字</div>';
-  }
-  var parts = d.split('。').map(function(s){ return s.trim(); }).filter(function(s){ return s.length>0; });
-  if(parts.length === 0){
-    return '<div class="note-desc" style="border-color:#ddd;color:#999;">暂无点评文字</div>';
-  }
-  var lis = parts.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('');
-  return '<div class="note-desc"><ul class="desc-list">'+lis+'</ul></div>';
-}
 
 /* ===== Lightbox 图片弹窗 ===== */
 document.addEventListener('click', function(e){
