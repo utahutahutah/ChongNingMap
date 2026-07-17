@@ -301,6 +301,24 @@ body { min-height: 100vh; }
   margin-top: 1px;
 }
 
+.no-img {
+  width: 55vw;
+  max-width: 231px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f3efe6;
+  border: 1px dashed #cfc4ad;
+  border-radius: 6px;
+  color: #9a8f78;
+  font-size: .8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.no-img small { color: #b3a98f; font-size: .68rem; }
+
 /* Empty */
 .empty-state { text-align: center; padding: 40px 16px; color: #bbb; }
 .empty-state .ic { font-size: 2rem; margin-bottom: 8px; }
@@ -387,7 +405,11 @@ body { min-height: 100vh; }
 let activeCat = '';
 let qText = '';
 
-function initApp() { renderCats(); renderList(); document.getElementById('q').addEventListener('input', onQInput); }
+function initApp() {
+  var sub=document.querySelector('.sub');
+  if(sub) sub.innerHTML='2025 全彩高清 &middot; 共收录 '+COINS_DATA.length+' 种 &middot; 手机端检索版';
+  renderCats(); renderList(); document.getElementById('q').addEventListener('input', onQInput);
+}
 
 function ensureChapters() {
   if (!window.CHAPTERS && window.COINS_DATA)
@@ -475,9 +497,14 @@ function entryHTML(c){
   // 三张图
   var imgs='';
   var pSrc=c.img_photo||'', rfSrc=c.img_rubbing_front||'', pbSrc=c.img_photo_back||'';
-  if(pSrc) imgs+='<img class="coin-img photo" src="'+escA(pSrc)+'" alt="'+escA(c.name)+' 彩照" loading="lazy">';
-  if(rfSrc) imgs+='<img class="coin-img rubbing" src="'+escA(rfSrc)+'" alt="拓片正面" loading="lazy">';
-  if(pbSrc) imgs+='<img class="coin-img photo" src="'+escA(pbSrc)+'" alt="彩背" loading="lazy">';
+  var hasImg = pSrc || rfSrc || pbSrc;
+  if(hasImg){
+    if(pSrc) imgs+='<img class="coin-img photo" src="'+escA(pSrc)+'" alt="'+escA(c.name)+' 彩照" loading="lazy">';
+    if(rfSrc) imgs+='<img class="coin-img rubbing" src="'+escA(rfSrc)+'" alt="拓片正面" loading="lazy">';
+    if(pbSrc) imgs+='<img class="coin-img photo" src="'+escA(pbSrc)+'" alt="彩背" loading="lazy">';
+  } else {
+    imgs+='<div class="no-img">暂无图片<br><small>本版别高清图暂缺</small></div>';
+  }
   // 标尺（仅保留视觉刻度线，去掉文字标注）
   imgs+='<div class="ruler"></div>';
 
