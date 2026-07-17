@@ -141,6 +141,15 @@ body { min-height: 100vh; }
   flex-shrink: 0;
   transition: all .15s;
 }
+/* 搜索命中分类：琥珀色高亮 */
+.chip.hit {
+  border-color: #e0a326;
+  background: #fff5d6;
+  color: #7a4e00;
+  box-shadow: 0 0 0 1px rgba(224,163,38,.35);
+}
+/* 搜索时该类无匹配：变暗 */
+.chip.dim { opacity: .4; }
 .chip.on {
   background: #8B5A2B;
   color: #fff;
@@ -488,14 +497,30 @@ document.addEventListener('DOMContentLoaded', bootstrap);
 
 function renderCats() {
   var el = document.getElementById('catChips');
-  var h = '<div class="chip on" data-v="" onclick="pickCat(this)">全部<span class="cnt">'+COINS_DATA.length+'</span></div>';
-  var cnts={};
-  COINS_DATA.forEach(function(c){ cnts[c.chapter]=(cnts[c.chapter]||0)+1; });
-  CHAPTERS.forEach(function(ch){
-    var n=cnts[ch]||0;
-    h+='<div class="chip" data-v="'+escA(ch)+'" onclick="pickCat(this)">'+ch.replace(/第.+章\s*/,'')+'<span class="cnt">'+n+'</span></div>';
+  var hasQ = qTokens.length > 0;
+  var cnts = {};   // 章 -> {total: 全量, hit: 命中搜索数}
+  COINS_DATA.forEach(function(c){
+    if(!cnts[c.chapter]) cnts[c.chapter] = {total:0, hit:0};
+    cnts[c.chapter].total++;
+    if(hasQ && coinMatch(c)) cnts[c.chapter].hit++;
   });
-  el.innerHTML=h;
+  var allCount = hasQ ? COINS_DATA.filter(coinMatch).length : COINS_DATA.length;
+  var allCls = 'chip' + (activeCat==='' ? ' on' : '') + (hasQ && allCount>0 ? ' hit' : '');
+  var h = '<div class="'+allCls+'" data-v="" onclick="pickCat(this)">全部<span class="cnt">'+allCount+'</span></div>';
+  CHAPTERS.forEach(function(ch){
+    var info = cnts[ch] || {total:0, hit:0};
+    var n = hasQ ? info.hit : info.total;
+    var cls = 'chip';
+    if(hasQ){
+      cls += (info.hit>0) ? ' hit' : ' dim';
+      if(activeCat===ch) cls += ' on';
+    } else if(activeCat===ch){
+      cls += ' on';
+    }
+    h += '<div class="'+cls+'" data-v="'+escA(ch)+'" onclick="pickCat(this)">'
+       + ch.replace(/第.+章\s*/,'') + '<span class="cnt">'+n+'</span></div>';
+  });
+  el.innerHTML = h;
 }
 function pickCat(el){
   document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); });
@@ -506,23 +531,23 @@ function onQInput(e){
   qTokens=qText.toLowerCase().split(/\s+/).filter(Boolean);
   document.getElementById('qClear').classList.toggle('show',qText.length>0);
   // 搜索时跨全部章节检索，自动取消分类筛选，确保相关古币全部显示
-  if(qTokens.length && activeCat){
-    activeCat='';
-    document.querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c.dataset.v===''); });
-  }
-  renderList();
+  if(qTokens.length && activeCat) activeCat='';
+  renderCats(); renderList();
 }
 function doClear(){
   document.getElementById('q').value=''; qText=''; qTokens=[];
-  document.getElementById('qClear').classList.remove('show'); renderList();
+  document.getElementById('qClear').classList.remove('show'); renderCats(); renderList();
+}
+function coinMatch(c){
+  if(!qTokens.length) return true;
+  var s=[c.id,c.name,c.chapter,c.description||'',c.duanpu||'',c.zhoupu||'',c.price||'',(c.diameter_mm!=null?String(c.diameter_mm):'')].join(' ').toLowerCase();
+  // 多关键词：全部命中才显示（更精准的相关结果）
+  return qTokens.every(function(t){ return s.indexOf(t)!==-1; });
 }
 function filtered(){
   return COINS_DATA.filter(function(c){
     if(activeCat&&c.chapter!==activeCat)return false;
-    if(!qTokens.length)return true;
-    var s=[c.id,c.name,c.chapter,c.description||'',c.duanpu||'',c.zhoupu||'',c.price||'',(c.diameter_mm!=null?String(c.diameter_mm):'')].join(' ').toLowerCase();
-    // 多关键词：全部命中才显示（更精准的相关结果）
-    return qTokens.every(function(t){ return s.indexOf(t)!==-1; });
+    return coinMatch(c);
   });
 }
 function setSort(mode){
