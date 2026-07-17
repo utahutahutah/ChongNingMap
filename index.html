@@ -245,8 +245,8 @@ body { min-height: 100vh; }
 }
 
 .img-area {
-  width: 35mm;
-  max-width: 100%;
+  width: 50vw;
+  max-width: 210px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -254,10 +254,10 @@ body { min-height: 100vh; }
   padding: 0;
 }
 
-/* 币图 — 35mm 方形 */
+/* 币图 — 约35mm物理宽度（vw 在手机上≈物理毫米，比CSS mm更准） */
 .coin-img {
-  width: 35mm;
-  max-width: 100%;
+  width: 50vw;
+  max-width: 210px;
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: contain;
@@ -286,8 +286,8 @@ body { min-height: 100vh; }
 }
 
 .ruler {
-  width: 35mm;
-  max-width: 100%;
+  width: 50vw;
+  max-width: 210px;
   height: 3px;
   background: repeating-linear-gradient(
     90deg,
