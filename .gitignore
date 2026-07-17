@@ -1,11 +1,6 @@
-# 非交付物：旧抽取样品，不纳入站点仓库
-samples_v4/
-
-# 处理中间产物：HD 源目录与替换安全网
-# coins/ 已为 HD 图，以下目录仅作安全网 / 源，不纳入站点仓库
+# 处理中间产物：HD 源目录（回滚安全网，不纳入站点仓库）
+# coins/ 已为 HD 图，coinsHD/ 仅作源/回滚备份
 coinsHD/
-coins_SD_backup/
-coins_SD_orig/
 
 # 系统文件
 .DS_Store
