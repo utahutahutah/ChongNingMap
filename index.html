@@ -319,6 +319,16 @@ body { min-height: 100vh; }
 }
 .no-img small { color: #b3a98f; font-size: .68rem; }
 
+/* 搜索关键词高亮 */
+mark.hl {
+  background: #ffe082;
+  color: #6b4500;
+  border-radius: 2px;
+  padding: 0 1px;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(180,140,0,.25);
+}
+
 /* Empty */
 .empty-state { text-align: center; padding: 40px 16px; color: #bbb; }
 .empty-state .ic { font-size: 2rem; margin-bottom: 8px; }
@@ -404,6 +414,7 @@ body { min-height: 100vh; }
 <script>
 let activeCat = '';
 let qText = '';
+let qTokens = [];
 
 function initApp() {
   var sub=document.querySelector('.sub');
@@ -456,19 +467,27 @@ function pickCat(el){
   el.classList.add('on'); activeCat=el.dataset.v||''; renderList();
 }
 function onQInput(e){
-  qText=e.target.value.trim().toLowerCase();
-  document.getElementById('qClear').classList.toggle('show',qText.length>0); renderList();
+  qText=e.target.value.trim();
+  qTokens=qText.toLowerCase().split(/\s+/).filter(Boolean);
+  document.getElementById('qClear').classList.toggle('show',qText.length>0);
+  // 搜索时跨全部章节检索，自动取消分类筛选，确保相关古币全部显示
+  if(qTokens.length && activeCat){
+    activeCat='';
+    document.querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c.dataset.v===''); });
+  }
+  renderList();
 }
 function doClear(){
-  document.getElementById('q').value=''; qText='';
+  document.getElementById('q').value=''; qText=''; qTokens=[];
   document.getElementById('qClear').classList.remove('show'); renderList();
 }
 function filtered(){
   return COINS_DATA.filter(function(c){
     if(activeCat&&c.chapter!==activeCat)return false;
-    if(!qText)return true;
-    var s=[c.id,c.name,c.chapter,c.description||'',c.duanpu||'',c.zhoupu||'',c.price||''].join(' ').toLowerCase();
-    return s.indexOf(qText)!==-1;
+    if(!qTokens.length)return true;
+    var s=[c.id,c.name,c.chapter,c.description||'',c.duanpu||'',c.zhoupu||'',c.price||'',(c.diameter_mm!=null?String(c.diameter_mm):'')].join(' ').toLowerCase();
+    // 多关键词：全部命中才显示（更精准的相关结果）
+    return qTokens.every(function(t){ return s.indexOf(t)!==-1; });
   });
 }
 function renderList(){
@@ -510,25 +529,25 @@ function entryHTML(c){
 
   // 点评文字
   var desc=c.description
-    ? '<div class="note-desc">'+esc(c.description)+'</div>'
+    ? '<div class="note-desc">'+hl(c.description,qTokens)+'</div>'
     : '<div class="note-desc" style="border-color:#ddd;color:#999;">暂无点评文字</div>';
 
   return '<div class="coin-entry">'+
     '<!-- 左侧：全部注释 -->'+
     '<div class="entry-left">'+
       '<div class="entry-head">'+
-        '<span class="e-id">'+esc(c.id)+'</span>'+
-        '<span class="e-name">'+esc(c.name)+'</span>'+
-        '<span class="e-chip-badge">'+esc(cs)+'</span>'+
+        '<span class="e-id">'+hl(c.id,qTokens)+'</span>'+
+        '<span class="e-name">'+hl(c.name,qTokens)+'</span>'+
+        '<span class="e-chip-badge">'+hl(cs,qTokens)+'</span>'+
       '</div>'+
       '<div class="entry-meta">'+
-        '<span class="meta-tag"><b>段谱</b>'+esc(c.duanpu||'\u2014')+'</span>'+
-        '<span class="meta-tag"><b>周谱</b>'+esc(c.zhoupu||'\u2014')+'</span>'+
+        '<span class="meta-tag"><b>段谱</b>'+hl(c.duanpu||'\u2014',qTokens)+'</span>'+
+        '<span class="meta-tag"><b>周谱</b>'+hl(c.zhoupu||'\u2014',qTokens)+'</span>'+
       '</div>'+
       desc+
       '<div class="note-price">'+
-        '<span class="price-val">\uD83D\uDCB0 '+esc(c.price||'未定价')+'</span>'+
-        '<span class="page-mark">\uD83D\uDCC4 第'+esc(c.page_book)+'页</span>'+
+        '<span class="price-val">\uD83D\uDCB0 '+hl(c.price||'未定价',qTokens)+'</span>'+
+        '<span class="page-mark">\uD83D\uDCC4 第'+hl(c.page_book,qTokens)+'页</span>'+
       '</div>'+
     '</div>'+
     '<!-- 右侧：纯图片 -->'+
@@ -540,6 +559,26 @@ function entryHTML(c){
 
 function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
 function escA(s){ return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* 搜索关键词高亮：对文本中命中的关键词片段包裹 <mark>；先转义再插入，安全 */
+function escapeRegex(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+function hl(text, tokens){
+  if(text==null) return '';
+  if(!tokens || !tokens.length) return esc(text);
+  var re;
+  try { re = new RegExp('('+tokens.map(escapeRegex).join('|')+')','gi'); }
+  catch(e){ return esc(text); }
+  var str=String(text), out='', last=0, m;
+  while((m=re.exec(str))!==null){
+    var mt=m[0];
+    out += esc(str.slice(last, m.index));
+    out += '<mark class="hl">'+esc(mt)+'</mark>';
+    last = m.index + mt.length;
+    if(m.index===re.lastIndex) re.lastIndex++;   // 防止零长度匹配死循环
+  }
+  out += esc(str.slice(last));
+  return out;
+}
 
 /* ===== Lightbox 图片弹窗 ===== */
 document.addEventListener('click', function(e){
