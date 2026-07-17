@@ -40,6 +40,33 @@ body { min-height: 100vh; }
   margin-top: 1px;
 }
 
+/* ===== Hero 内排序切换按钮 ===== */
+.hero-sorts {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 7px;
+}
+.sort-btn {
+  font-size: .66rem;
+  font-weight: 600;
+  color: #f3e6d2;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 14px;
+  padding: 3px 14px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: all .15s;
+}
+.sort-btn.on {
+  background: #fff;
+  color: #8B5A2B;
+  border-color: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+
 /* ===== 查找区（仅搜索框）===== */
 .search-area {
   padding: 7px 10px;
@@ -382,6 +409,10 @@ mark.hl {
 <div class="hero">
   <h1>崇宁通宝折十版别图谱</h1>
   <div class="sub">2025 全彩高清 &middot; 收录 370 种 &middot; 手机检索版</div>
+  <div class="hero-sorts">
+    <button class="sort-btn on" id="sortCat" onclick="setSort('cat')">分类排序</button>
+    <button class="sort-btn" id="sortPrice" onclick="setSort('price')">估价排序</button>
+  </div>
 </div>
 
 <div class="search-area" id="searchArea">
@@ -415,10 +446,14 @@ mark.hl {
 let activeCat = '';
 let qText = '';
 let qTokens = [];
+let sortMode = 'cat';   // 'cat' = 分类排序(默认) | 'price' = 估价排序
 
 function initApp() {
   var sub=document.querySelector('.sub');
   if(sub) sub.innerHTML='2025 全彩高清 &middot; 收录 '+COINS_DATA.length+' 种 &middot; 手机检索版';
+  // hero 高度随字体缩放变化，动态把搜索栏顶到 hero 下方，避免遮挡
+  var hero=document.querySelector('.hero');
+  if(hero) document.getElementById('searchArea').style.top = hero.offsetHeight + 'px';
   renderCats(); renderList(); document.getElementById('q').addEventListener('input', onQInput);
 }
 
@@ -490,8 +525,21 @@ function filtered(){
     return qTokens.every(function(t){ return s.indexOf(t)!==-1; });
   });
 }
+function setSort(mode){
+  sortMode=mode;
+  document.getElementById('sortCat').classList.toggle('on', mode==='cat');
+  document.getElementById('sortPrice').classList.toggle('on', mode==='price');
+  renderList();
+}
+function priceVal(c){
+  var m=String(c.price||'').match(/\d+/);
+  return m?parseInt(m[0],10):-1;   // 无法解析价格（如"未定价"）排到末尾
+}
+
 function renderList(){
-  var coins=filtered(), total=COINS_DATA.length, n=coins.length;
+  var coins=filtered();
+  if(sortMode==='price') coins=coins.slice().sort(function(a,b){ return priceVal(a)-priceVal(b); });
+  var total=COINS_DATA.length, n=coins.length;
   var parts=[];
   if(activeCat) parts.push(activeCat.replace(/第.+章\s*/,''));
   if(qText) parts.push('\u201C'+qText+'\u201D');
