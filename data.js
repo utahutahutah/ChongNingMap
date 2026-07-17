@@ -213,10 +213,10 @@ window.COINS_DATA = [
     "column": 3,
     "diameter_mm": null,
     "note": "",
-    "img_photo": "coins/01正字_NO_013_正字阔缘_photo_front.jpg",
-    "img_photo_back": "coins/01正字_NO_013_正字阔缘_photo_back.jpg",
-    "img_rubbing_front": "coins/01正字_NO_013_正字阔缘_rubbing_front.jpg",
-    "img_rubbing_back": "coins/01正字_NO_013_正字阔缘_rubbing_back.jpg"
+    "img_photo": "coins/01正字_NO_013_I_photo_front.jpg",
+    "img_photo_back": "coins/01正字_NO_013_I_photo_back.jpg",
+    "img_rubbing_front": "coins/01正字_NO_013_I_rubbing_front.jpg",
+    "img_rubbing_back": "coins/01正字_NO_013_I_rubbing_back.jpg"
   },
   {
     "id": "NO.014",
@@ -681,10 +681,10 @@ window.COINS_DATA = [
     "column": 3,
     "diameter_mm": null,
     "note": "",
-    "img_photo": "coins/01正字_NO_041_正字仰通阔缘_photo_front.jpg",
-    "img_photo_back": "coins/01正字_NO_041_正字仰通阔缘_photo_back.jpg",
-    "img_rubbing_front": "coins/01正字_NO_041_正字仰通阔缘_rubbing_front.jpg",
-    "img_rubbing_back": "coins/01正字_NO_041_正字仰通阔缘_rubbing_back.jpg"
+    "img_photo": "coins/01正字_NO_041_1_photo_front.jpg",
+    "img_photo_back": "coins/01正字_NO_041_1_photo_back.jpg",
+    "img_rubbing_front": "coins/01正字_NO_041_1_rubbing_front.jpg",
+    "img_rubbing_back": "coins/01正字_NO_041_1_rubbing_back.jpg"
   },
   {
     "id": "NO.042",
@@ -789,10 +789,10 @@ window.COINS_DATA = [
     "column": 3,
     "diameter_mm": null,
     "note": "",
-    "img_photo": "coins/01正字_NO_047_正字狭宝_photo_front.jpg",
-    "img_photo_back": "coins/01正字_NO_047_正字狭宝_photo_back.jpg",
-    "img_rubbing_front": "coins/01正字_NO_047_正字狭宝_rubbing_front.jpg",
-    "img_rubbing_back": "coins/01正字_NO_047_正字狭宝_rubbing_back.jpg"
+    "img_photo": "coins/01正字_NO_047_I_photo_front.jpg",
+    "img_photo_back": "coins/01正字_NO_047_I_photo_back.jpg",
+    "img_rubbing_front": "coins/01正字_NO_047_I_rubbing_front.jpg",
+    "img_rubbing_back": "coins/01正字_NO_047_I_rubbing_back.jpg"
   },
   {
     "id": "附：正字正样铜母",
